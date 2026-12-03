@@ -43,15 +43,20 @@ export function ConversationView({ conversationId }: ConversationViewProps) {
   const [sentMessages, setSentMessages] = useState<Message[]>([]);
   const [pendingTask, setPendingTask] = useState<TaskRef | null>(null);
 
+  const serverMessages = detail.status === 'ready' ? detail.data.messages : [];
+  
   async function handleSend(content: string) {
     setSending(true);
     setSendError(null);
     try {
+      
       const result = await api.sendMessage(conversationId, content);
       setSentMessages((prev) => [...prev, result.message]);
       setPendingTask(result.task);
       // Pull the durable state again; the merged list de-duplicates the
       // optimistic copy once the server copy lands.
+
+      //todo add update conversation when empty servermessage and first sent message, truncate it and use as the title of the convo.
       detail.refresh();
     } catch (err) {
       setSendError(err instanceof Error ? err.message : 'Could not send the message.');
@@ -60,14 +65,12 @@ export function ConversationView({ conversationId }: ConversationViewProps) {
     }
   }
 
-  const serverMessages = detail.status === 'ready' ? detail.data.messages : [];
-
   return (
     <section className="conversation-view">
       <div className="conversation-toolbar">
         {pendingTask !== null && (
           <span className="task-note" role="status">
-            Task {pendingTask.id} is {pendingTask.status} — agent execution arrives in Phase 2.
+            Task {pendingTask.id} is {pendingTask.status}
           </span>
         )}
         {sendError !== null && (
