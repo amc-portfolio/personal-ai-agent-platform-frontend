@@ -273,6 +273,13 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  /* Hide scrollbar */
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* Legacy Edge / IE */
+}
+
+.scrollable-list::-webkit-scrollbar {
+    display: none;               /* Chrome, Safari, Edge */
 }
 
 .message {
@@ -325,6 +332,44 @@ textarea {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-contrast);
+}
+
+.scroll-to-bottom {
+    position: absolute;
+    bottom: 10rem;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background-color: #2563eb;
+    color: #ffffff;
+
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+    transition: background-color 0.2s ease;
+}
+
+.scroll-to-bottom:hover {
+    background-color: #1d4ed8;
+}
+
+.scroll-to-bottom svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* --- Mobile: sidebar collapses behind a toggle button ----------------------- */
