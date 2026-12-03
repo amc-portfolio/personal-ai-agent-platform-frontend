@@ -1,6 +1,6 @@
-# Frontend Guide (Phase 0 learning plan)
+# Frontend Guide
 
-**Status:** Learning/documentation plan only. No React or TypeScript code exists yet. This document does not claim an implemented frontend.
+**Status:** Phase 1 (Project Foundation) is implemented and user-approved. React 19 + TypeScript + Vite SPA is scaffolded with `src/{app,components,features,hooks,services,styles,test,types}`, a passing test suite (13/13), and a production `dist/` build. This document explains the actual implementation. Phase 2 (Local AI Integration) requires separate approval.
 
 ## Planned structure and data flow
 
